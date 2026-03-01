@@ -75,17 +75,17 @@ flowchart TD
     TR --> TT
 
     %% DB Relationships
-    VT -.->|"1 vehicle → many tickets"| TT
-    ST -.->|"1 spot → many tickets"| TT
+    VT -->|"1 vehicle → many tickets"| TT
+    ST -->|"1 spot → many tickets"| TT
 
     %% Styling
-    classDef clientStyle fill:#1e3a5f,stroke:#4a9eff,color:#fff,rx:8
-    classDef apiStyle fill:#1a4731,stroke:#4caf50,color:#fff,rx:8
-    classDef serviceStyle fill:#3b1f5e,stroke:#9c6fff,color:#fff,rx:8
-    classDef concurrencyStyle fill:#5e3b00,stroke:#ffb347,color:#fff,rx:8
-    classDef memoryStyle fill:#004d40,stroke:#26a69a,color:#fff,rx:8
-    classDef repoStyle fill:#1a237e,stroke:#7986cb,color:#fff,rx:8
-    classDef dbStyle fill:#37474f,stroke:#90a4ae,color:#fff,rx:8
+    classDef clientStyle fill:#1e3a5f,stroke:#4a9eff,color:#fff
+    classDef apiStyle fill:#1a4731,stroke:#4caf50,color:#fff
+    classDef serviceStyle fill:#3b1f5e,stroke:#9c6fff,color:#fff
+    classDef concurrencyStyle fill:#5e3b00,stroke:#ffb347,color:#fff
+    classDef memoryStyle fill:#004d40,stroke:#26a69a,color:#fff
+    classDef repoStyle fill:#1a237e,stroke:#7986cb,color:#fff
+    classDef dbStyle fill:#37474f,stroke:#90a4ae,color:#fff
 
     class ET,XT clientStyle
     class EC,XC apiStyle
@@ -297,5 +297,5 @@ flowchart LR
     B1 --> DB
     B2 --> DB
 
-    Note["Java synchronized ensures\nonly one thread pops at a time.\nDB FOR UPDATE SKIP LOCKED\nacts as secondary safety net."]
+    INFO["Java synchronized ensures\nonly one thread pops at a time.\nDB FOR UPDATE SKIP LOCKED\nacts as secondary safety net."]
 ```
